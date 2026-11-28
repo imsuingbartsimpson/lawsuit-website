@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>the court</title>
-  <link rel="icon" type="image/jpeg" href="icon.jpg">
+  <link rel="icon" type="image/jpeg" href="../assets/icon.jpg">
   <style>
     * {
       margin: 0;
@@ -27,6 +27,31 @@
       align-items: flex-start;
       padding-top: 24px;
       font-family: monospace;
+    }
+
+    .back-btn {
+      position: fixed;
+      top: 24px;
+      left: 24px;
+      background-color: #2563eb;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 10px;
+      padding: 12px 24px;
+      font-family: monospace;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      transition: background-color 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background-color: #1d4ed8;
+    }
+
+    .back-btn:active {
+      background-color: #1e40af;
     }
 
     .container {
@@ -104,6 +129,8 @@
   </style>
 </head>
 <body>
+  <a href="../index.html" class="back-btn">back</a>
+
   <div class="container">
     <button class="copy-btn" onclick="copyText()">copy</button>
     <div class="outer-box">
@@ -119,7 +146,7 @@
       const text = document.getElementById("script-text").innerText;
       navigator.clipboard.writeText(text).then(() => {
         const btn = document.querySelector(".copy-btn");
-        btn.innerText = "copied!";
+        btn.innerText = "copied";
         setTimeout(() => {
           btn.innerText = "copy";
         }, 1500);
