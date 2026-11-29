@@ -29,6 +29,16 @@
       font-family: monospace;
     }
 
+    .logo {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      max-height: 90px;
+      width: auto;
+      object-fit: contain;
+      z-index: 10;
+    }
+
     .nav-btn {
       background-color: #2563eb;
       color: #ffffff;
@@ -51,6 +61,13 @@
       background-color: #1e40af;
     }
 
+    .middle-btn {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
     .footer-text {
       position: fixed;
       bottom: 16px;
@@ -63,7 +80,9 @@
   </style>
 </head>
 <body>
-  <a href="Cracky4/" class="nav-btn">scripts for Cracky4 games</a>
+  <img src="assets/logo.png" alt="logo" class="logo">
+  <a href="scripts/" class="nav-btn">scripts</a>
+  <a href="scripts/universal/" class="nav-btn middle-btn">universal scripts</a>
 
   <div class="footer-text">this is ai generated because i dont wanna learn another language</div>
 </body>
