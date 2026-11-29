@@ -24,8 +24,7 @@
       overflow: hidden;
       display: flex;
       justify-content: center;
-      align-items: flex-start;
-      padding-top: 24px;
+      align-items: center;
       font-family: monospace;
     }
 
@@ -44,6 +43,7 @@
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
       transition: background-color 0.2s ease;
+      z-index: 10;
     }
 
     .back-btn:hover {
@@ -54,26 +54,45 @@
       background-color: #1e40af;
     }
 
-    .container {
+    .outer-box {
+      background-color: #212121;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
       width: 75vw;
-      height: 55vh;
+      height: 80vh;
       display: flex;
       flex-direction: column;
+      gap: 16px;
+    }
+
+    .header-row {
+      display: flex;
+      justify-content: flex-start;
       align-items: center;
       gap: 16px;
+      margin-top: 8px;
+      margin-left: 8px;
+      margin-right: 8px;
+    }
+
+    .box-title {
+      color: #a0a0a0;
+      font-size: 18px;
+      font-weight: bold;
     }
 
     .copy-btn {
       background-color: #2563eb;
       color: #ffffff;
       border: none;
-      border-radius: 12px;
-      padding: 18px 48px;
+      border-radius: 10px;
+      padding: 10px 22px;
       font-family: monospace;
-      font-size: 22px;
+      font-size: 16px;
       font-weight: bold;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
       transition: background-color 0.2s ease;
     }
 
@@ -83,38 +102,6 @@
 
     .copy-btn:active {
       background-color: #1e40af;
-    }
-
-    .outer-box {
-      background-color: #212121;
-      border-radius: 16px;
-      padding: 24px 28px 28px 28px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-      width: 100%;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .box-title {
-      color: #a0a0a0;
-      font-size: 18px;
-      margin-bottom: 16px;
-      font-weight: bold;
-    }
-
-    .inner-box {
-      background-color: #141414;
-      border-radius: 10px;
-      padding: 24px;
-      color: #e0e0e0;
-      font-size: 16px;
-      word-break: break-all;
-      flex: 1;
-      display: flex;
-      align-items: flex-start;
-      line-height: 1.6;
-      overflow-y: auto;
     }
 
     .footer-text {
@@ -131,11 +118,10 @@
 <body>
   <a href="../" class="back-btn">back</a>
 
-  <div class="container">
-    <button class="copy-btn" onclick="copyText()">copy</button>
-    <div class="outer-box">
+  <div class="outer-box">
+    <div class="header-row">
       <div class="box-title">break in 1 script</div>
-      <div class="inner-box" id="script-text">loadstring(game:HttpGet("https://raw.githubusercontent.com/imsuingbartsimpson/lawsuit-files/refs/heads/main/break%20in%201/load%20break%20in%201%20script%20file"))()</div>
+      <button class="copy-btn" onclick="copyText()">copy</button>
     </div>
   </div>
 
@@ -143,7 +129,7 @@
 
   <script>
     function copyText() {
-      const text = document.getElementById("script-text").innerText;
+      const text = 'loadstring(game:HttpGet("https://raw.githubusercontent.com/imsuingbartsimpson/lawsuit-files/refs/heads/main/break%20in%201/load%20break%20in%201%20script%20file"))()';
       navigator.clipboard.writeText(text).then(() => {
         const btn = document.querySelector(".copy-btn");
         btn.innerText = "copied";
