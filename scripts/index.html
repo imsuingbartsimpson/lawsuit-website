@@ -86,10 +86,21 @@
       margin-right: 8px;
     }
 
+    .title-group {
+      display: flex;
+      flex-direction: column;
+    }
+
     .box-title {
       color: #a0a0a0;
       font-size: 18px;
       font-weight: bold;
+    }
+
+    .author-text {
+      color: #555555;
+      font-size: 12px;
+      margin-top: 2px;
     }
 
     .copy-btn {
@@ -104,6 +115,7 @@
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
       transition: background-color 0.2s ease;
+      margin-left: auto;
     }
 
     .copy-btn:hover {
@@ -132,7 +144,10 @@
 
   <div class="outer-box">
     <div class="header-row">
-      <div class="box-title">break in 1</div>
+      <div class="title-group">
+        <div class="box-title">break in 1</div>
+        <div class="author-text">made by @Cracky4</div>
+      </div>
       <button class="copy-btn" onclick="copyText()">copy</button>
     </div>
   </div>
