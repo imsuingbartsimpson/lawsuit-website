@@ -79,7 +79,7 @@
     .header-row {
       display: flex;
       justify-content: flex-start;
-      align-items: center;
+      align-items: flex-start;
       gap: 16px;
       margin-top: 8px;
       margin-left: 8px;
@@ -89,6 +89,12 @@
     .title-group {
       display: flex;
       flex-direction: column;
+    }
+
+    .title-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
     .box-title {
@@ -107,15 +113,14 @@
       background-color: #2563eb;
       color: #ffffff;
       border: none;
-      border-radius: 10px;
-      padding: 10px 22px;
+      border-radius: 6px;
+      padding: 4px 12px;
       font-family: monospace;
-      font-size: 16px;
+      font-size: 12px;
       font-weight: bold;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
       transition: background-color 0.2s ease;
-      margin-left: auto;
     }
 
     .copy-btn:hover {
@@ -145,10 +150,12 @@
   <div class="outer-box">
     <div class="header-row">
       <div class="title-group">
-        <div class="box-title">break in 1</div>
+        <div class="title-line">
+          <div class="box-title">break in 1</div>
+          <button class="copy-btn" onclick="copyText()">copy</button>
+        </div>
         <div class="author-text">made by @Cracky4</div>
       </div>
-      <button class="copy-btn" onclick="copyText()">copy</button>
     </div>
   </div>
 
