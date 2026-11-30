@@ -208,7 +208,7 @@
       </div>
 
       <div class="inner-container">
-        <textarea name="message" id="suggestion-text" class="suggestion-input" placeholder="write your suggestion here..." required></textarea>
+        <textarea name="message" id="suggestion-text" class="suggestion-input" placeholder="suggest a change to the website" required></textarea>
       </div>
 
     </form>
@@ -222,6 +222,9 @@
       document.getElementById('btn-website').classList.toggle('active', isWebsite);
       document.getElementById('btn-exploit').classList.toggle('active', !isWebsite);
       document.getElementById('form-subject').value = isWebsite ? 'website suggestion' : 'exploit suggestion';
+      
+      const textarea = document.getElementById('suggestion-text');
+      textarea.placeholder = isWebsite ? 'suggest a change to the website' : 'suggest a game to exploit';
     }
   </script>
 </body>
